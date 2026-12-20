@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una carta para ti</title>
+
+<style>
+body {
+  background: #E3F2FD;
+  font-family: Georgia, serif;
+  text-align: center;
+  color: #385A7C;
+  margin: 0;
+  padding: 30px 15px;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+.escena {
+  position: relative;
+  width: 300px;
+  height: 230px;
+  margin: 130px auto 30px;
+}
+
+.sobre {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 180px;
+  background: #B5D8F5;
+  border-radius: 8px;
+  z-index: 3;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #385A7C33;
+}
+
+.solapa {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100px;
+  background: #8DBCE8;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 1.5s;
+}
+
+.sello {
+  position: absolute;
+  top: 70px;
+  left: 125px;
+  font-size: 40px;
+  z-index: 5;
+}
+
+.papel {
+  position: absolute;
+  bottom: 10px;
+  left: 20px;
+  width: 260px;
+  height: 160px;
+  background: #F5FAFF;
+  border-radius: 5px;
+  z-index: 2;
+  transition: transform 3s ease-in-out;
+}
+
+.abierto .solapa {
+  transform: rotateX(180deg);
+}
+
+.abierto .sello {
+  display: none;
+}
+
+.abierto .papel {
+  transform: translateY(-190px);
+}
+
+.carta {
+  display: none;
+  max-width: 500px;
+  margin: 25px auto;
+  background: #F5FAFF;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #385A7C22;
+  line-height: 1.8;
+}
+
+.mostrar {
+  display: block;
+  animation: aparecer 2s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button {
+  background: #90BCE5;
+  color: #234767;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin: 8px;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #6A9FD1;
+}
+
+.secreto {
+  display: none;
+  background: #D4E8FC;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+/* Animación de apertura del sobre */
+.abierto .solapa {
+  transform: rotateX(180deg);
+  transition: transform 2s ease-in-out;
+}
+
+/* Animación del papel */
+.abierto .papel {
+  transform: translateY(-190px);
+  transition: transform 3s ease-in-out;
+}
+
+/* Animación de los apartados */
+.secreto {
+  animation: aparecerSecreto 1s ease forwards;
+}
+
+@keyframes aparecerSecreto {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Movimiento de los botones */
+button {
+  transition: transform 0.3s, background 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+/* Animaciones lunares */
+#apartado2 {
+  position: relative;
+  overflow: hidden;
+}
+
+.estrellita {
+  position: absolute;
+  font-size: 22px;
+  pointer-events: none;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+.estrellita:nth-child(1) {
+  top: 15%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.estrellita:nth-child(2) {
+  top: 65%;
+  left: 80%;
+  animation-delay: 0.5s;
+}
+
+.estrellita:nth-child(3) {
+  top: 20%;
+  left: 85%;
+  animation-delay: 1s;
+}
+
+.estrellita:nth-child(4) {
+  top: 70%;
+  left: 15%;
+  animation-delay: 1.5s;
+}
+.estrellita {
+  display: inline-block; /* ayuda a que translate y rotate funcionen bien en <span> */
+  animation: caer-desaparecer 3.5s ease-in infinite;
+  transform-origin: center;
+}
+
+@keyframes caer-desaparecer {
+  0% {
+    opacity: 1;
+    transform: translateY(-20px) rotate(0deg) scale(1);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(90px) rotate(140deg) scale(0.4);
+    text-shadow: none;
+  }
+}
+}</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+  <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+
+<h1>Solecito</h1>
+
+<div class="escena" id="escena">
+  <div class="papel"></div>
+
+  <div class="sobre" onclick="abrirCarta()">
+    <div class="solapa"></div>
+    <div class="sello">🩵</div>
+  </div>
+</div>
+
+<p id="instruccion">Presiona para abrir</p>
+
+<div class="carta" id="carta">
+
+  <h2>🌙</h2>
+
+  <p>
+    Hola, Ciel bonito.
+Estoy muy feliz, ¿sabes?
+Es que, ah...
+
+Tú me haces muy feliz, infinitamente. Desde hace mucho, cada vez que te tengo cerca de mí siento como mi corazón empieza a latir más rápido, todas tus palabras bonitas me hacen emocionar de sobre manera y me hacen pasar a un plano donde solo estás tú. Me encanta escucharte llamarme tuyo y a ti mío, porque sí, me siento completamente tuyo desde que despertaste en mí las ganas de escribir. De escribir, pintar y dibujar, veo en ti mi más grande inspiración. Te volviste mi musa sin siquiera darme cuenta, ¿te dije que eres la obra de arte más hermosa? Porque lo eres. Y yo tengo el privilegio de poder admirarte todos los días y tenerte en absolutamente todas las galerías de mi mente como la pieza central.
+
+De verdad, conocerte ha sido la experiencia más hermosa, me encanta despertar contigo cada día, ya sea mientras duermes o mientras me miras, y sé que no llevamos mucho tiempo haciéndolo, pero se siente como el paraiso poder tenerte entre mis brazos y perderme en esos ojitos llenos de constelaciones preciosas.
+
+Lele, tú me has dado ganas de aprender cosas nuevas, despertaste nuevos intereses en mí y en este poco tiempo haz cambiado mi vida para bien. Porque te volviste parte de mi cotidianidad, llenarte de besos y abrazos, se volvió parte de mi rutina. Y no llevamos mucho tiempo de conocernos pero siento como si lleváramos una vida completa, me das esa energía que necesito y aunque no lo creas, ya no bebo tanto café como antes, ahora suelo pasar las tardes bebiendo té... de limón HAJSJSJJA, te volviste mi fuente de energía.
+
+
+
+
+—"Andabamos sin buscarnos, aunque sabiendo que andabamos para encontrarnos..."
+  </p>
+
+  <button onclick="abrirApartado('apartado1')">
+    ⭐
+  </button>
+
+  <button onclick="abrirApartado('apartado2')">
+    ¿🤍?
+  </button>
+
+  <div class="secreto" id="apartado1">
+    Y por lo mismo, no podría pasar un día más sin decirte lo mucho, mucho que me gustas. Solo quiero gritarlo y sé que lo sabes también, pero quiero decirlo directamente, me gustas mucho, Ciel, cada una de tus facciones al sonreir, hacer pucheros, reir, besarme, hablarme, me tienen hipnotizado ¿cómo podría no enamorarme de ti? Si me miras con esos ojitos brillantes... y me sonríes de esa forma tan tierna... ¿qué se supone que haga con todo esto?
+Me tienes, Ciel, me tienes completamente a tus pies. Me atrapaste y no quiero soltarme nunca. Y es que no se trata solamente de lo mucho que me gusta mirarte o de lo feliz que me hace recibir tus cariñitos, sino también de todo lo que eres, de esa manera tan bonita que tienes de existir. Me encanta conocerte un poquito más cada día, escucharte y encontrar nuevas razones para adorarte más y más.
+Quiero ser quien te recuerde lo maravilloso que eres, quien celebre tus alegrías, te acompañe en tus días difíciles y te consienta hasta que te canses de tantos mimos. Quiero seguir enamorándome de tus sonrisas, de tus manías, de tus pequeñas ocurrencias y de esos detalles que quizá tú consideres insignificantes, pero que para mí tienen un valor enorme simplemente porque vienen de ti. 
+Me nace quererte, presumirte, llenarte de palabras bonitas y recordarte lo afortunado que me siento de coincidir contigo. Si pudiera elegir una y otra vez, volvería a encontrarte, volvería a fijarme en ti y volvería a dejarme conquistar por esos ojitos tuyos.
+
+
+
+
+—"Estás como para mi ¿sabes? Y yo estoy para gustarte..."
+  </div>
+
+  <div class="secreto" id="apartado2">
+
+  <span class="estrellita">⭐</span>
+  <span class="estrellita">⭐</span>
+  <span class="estrellita">🌙</span>
+  <span class="estrellita">✨</span>
+
+  <h2>🌙</h2>
+
+  <p>
+    "Me has hechizado en cuerpo y alma", diría un noble inglés que te gusta mucho, y sí, justo es como me siento contigo. Me tienes completamente encantado, Ciel, y no encuentro una manera más bonita de describir todo lo que provocas en mí. Sin darme cuenta, comenzaste a convertirte en alguien tan especial en mi vida. Ahora no hay sonrisa tuya que no quiera contemplar mil veces, ni palabra que venga de ti que no quiera escuchar.
+
+
+Lele.
+Quiero vivir todo contigo, quiero tener la oportunidad de llamarte mío de una manera todavía más especial y también, quiero que sepas que mis intenciones contigo son tan bonitas como sinceras. Quiero tener el honor de ser tu novio, Ciel. Quiero llenarte de besitos, consentirte muchísimo, presumirte cada que tenga oportunidad y cumplir a tu lado toda esa lista que nos hemos propuesto y todo lo que sé que en un futuro vamos a agregar. Quiero conocer cada una de tus versiones, acompañarte en tus días, aprender a quererte cada vez mejor y recordarte constantemente lo especial que eres para mí.
+Prometo poner de mi parte, cuidar lo que estamos formando y nunca dar por sentado el privilegio de tenerte en mi vida. 
+Así que, mi precioso Ciel...
+¿Me concederías el honor de ser tu novio? ¿Me permitirías quererte con todas las letras y continuar esta historia de amor contigo?¿tener el privilegio de no solo llamarte "Mío" sino "Mi novio"?
+
+
+—"eres andromeda, eres anestesia. Supongo que eres parte de mis días, eres un tanto por ciento en mi vida..."
+  </p>
+
+</div>
+  <button onclick="cerrarCarta()">
+    Cerrar 🩵
+  </button>
+
+</div>
+
+<script>
+function abrirCarta() {
+  const musica = document.getElementById("musica");
+  if (musica) {
+   musica.play ().catch(() => {});
+  const escena = document.getElementById("escena");
+
+  if (escena.classList.contains("abierto")) return;
+
+  escena.classList.add("abierto");
+
+  document.getElementById("instruccion").style.display = "none";
+
+  setTimeout(() => {
+    escena.style.display = "none";
+
+    document.getElementById("carta")
+      .classList.add("mostrar");
+  }, 3500);
+}
+}
+function abrirApartado(id) {
+  const elegido = document.getElementById(id);
+  const estabaAbierto = elegido.style.display === "block";
+
+  document.querySelectorAll(".secreto").forEach(apartado => {
+    apartado.style.display = "none";
+  });
+
+  if (!estabaAbierto) {
+    elegido.style.display = "block";
+  }
+}
+function cerrarCarta() {
+  location.reload();
+}
+</script>
+
+</body>
+</html>
